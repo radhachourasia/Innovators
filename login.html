@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovators - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-zinc-950 text-white">
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="/images/logo.jpg" alt="Logo" class="h-9">
+                    <span class="text-3xl font-bold">Innovators</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+        <div class="max-w-md w-full bg-zinc-900 border border-zinc-700 rounded-3xl p-10">
+            <h2 class="text-4xl font-bold text-center mb-2">Welcome back</h2>
+            <p class="text-zinc-400 text-center mb-8">Sign in to continue</p>
+            
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm mb-2 text-zinc-400">Email</label>
+                    <input type="email" id="email" required 
+                           class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4 focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm mb-2 text-zinc-400">Password</label>
+                    <input type="password" id="password" required 
+                           class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4 focus:outline-none focus:border-blue-500">
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-3xl text-lg font-semibold">
+                    Login Now
+                </button>
+            </form>
+            
+            <p class="text-center mt-8 text-zinc-400">
+                Don't have an account? 
+                <a href="register.html" class="text-blue-400 hover:underline">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!email || !password) {
+                alert("Email aur password daalo");
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.token) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    alert('✅ Login successful!');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(data.msg || 'Login failed. Please check email/password.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Server error. Make sure server is running (node server.js)');
+            }
+        });
+    </script>
+</body>
+</html>

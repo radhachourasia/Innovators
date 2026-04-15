@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovators - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+    <!-- HEADER -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="/images/logo.jpg" alt="Logo" class="h-9 w-auto">
+                    <span class="text-3xl font-bold tracking-tighter" style="font-family: 'Space Grotesk', sans-serif;">Innovators</span>
+                </a>
+                <nav class="flex items-center gap-8 text-sm font-medium">
+                    <a href="dashboard.html" class="hover:text-[#00b4ff]">Dashboard</a>
+                    <a href="upload.html" class="hover:text-[#00b4ff]">Upload</a>
+                    <button onclick="logout()" class="text-red-400">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-2xl mx-auto px-6 py-16">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-12">
+            <div class="flex flex-col items-center">
+                <div class="w-28 h-28 bg-gradient-to-br from-[#00b4ff] to-purple-500 rounded-3xl flex items-center justify-center text-6xl mb-6">👤</div>
+                <h2 id="profile-name" class="text-4xl font-bold"></h2>
+                <p id="profile-email" class="text-zinc-400 mt-2"></p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-2 gap-6 text-sm">
+                <div class="bg-zinc-800 rounded-3xl p-6">
+                    <p class="text-zinc-400">Member since</p>
+                    <p class="text-2xl font-semibold mt-1">April 2026</p>
+                </div>
+                <div class="bg-zinc-800 rounded-3xl p-6">
+                    <p class="text-zinc-400">Total uploads</p>
+                    <p id="total-uploads" class="text-2xl font-semibold mt-1">0</p>
+                </div>
+            </div>
+
+            <button onclick="logout()" 
+                    class="mt-12 w-full py-5 border border-red-500/30 hover:bg-red-500/10 text-red-400 rounded-3xl font-medium flex items-center justify-center gap-3">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout from all devices
+            </button>
+        </div>
+    </div>
+
+    <script>
+        window.onload = async () => {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user.name) return window.location.href = 'login.html';
+
+            document.getElementById('profile-name').textContent = user.name;
+            document.getElementById('profile-email').textContent = user.email;
+
+            // Optional: show total uploads
+            const token = localStorage.getItem('token');
+            const res = await fetch('/api/files', { headers: { Authorization: `Bearer ${token}` } });
+            const files = await res.json();
+            document.getElementById('total-uploads').textContent = files.length;
+        };
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

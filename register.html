@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovators - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&display=swap');
+        :root { --blue: #00b4ff; }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgb(0 180 255 / 0.25); }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+    <!-- HEADER same -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="/images/logo.jpg" alt="Innovators Logo" class="h-9 w-auto">
+                    <span class="text-3xl font-bold tracking-tighter" style="font-family: 'Space Grotesk', sans-serif;">Innovators</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="hover:text-[#00b4ff]">Home</a>
+                    <a href="login.html" class="hover:text-[#00b4ff]">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+        <div class="max-w-md w-full bg-zinc-900 border border-zinc-800 rounded-3xl p-10 card-hover">
+            <h2 class="text-4xl font-bold text-center mb-2">Join Innovators</h2>
+            <p class="text-zinc-400 text-center mb-8">Create your account in 30 seconds</p>
+            
+            <form id="registerForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm mb-2 text-zinc-400">Full Name</label>
+                    <input type="text" id="name" required
+                           class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4 focus:outline-none focus:border-[#00b4ff]">
+                </div>
+                <div>
+                    <label class="block text-sm mb-2 text-zinc-400">Email</label>
+                    <input type="email" id="email" required
+                           class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4 focus:outline-none focus:border-[#00b4ff]">
+                </div>
+                <div>
+                    <label class="block text-sm mb-2 text-zinc-400">Password</label>
+                    <input type="password" id="password" required
+                           class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4 focus:outline-none focus:border-[#00b4ff]">
+                </div>
+                
+                <button type="submit"
+                        class="w-full bg-[#00b4ff] hover:bg-[#00a0e6] text-white font-semibold py-4 rounded-3xl text-lg">
+                    Create Account
+                </button>
+            </form>
+            
+            <p class="text-center mt-8 text-zinc-400">
+                Already have an account? 
+                <a href="login.html" class="text-[#00b4ff] hover:underline">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    alert('Registration successful! Please login.');
+                    window.location.href = 'login.html';
+                } else {
+                    alert(data.msg || 'Registration failed');
+                }
+            } catch (err) {
+                alert('Server error');
+            }
+        });
+    </script>
+</body>
+</html>
