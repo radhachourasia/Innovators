@@ -60,9 +60,6 @@ innovators/
 │── upload.html  
 │── myuploads.html  
 │── downloads.html  
-│── lectures.html  
-│── notes.html  
-│── pyq.html  
 │── profile.html  
 
 css/  
